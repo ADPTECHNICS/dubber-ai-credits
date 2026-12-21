@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Adrian D">
+<meta name="description" content="Gridwall tiles, product detail page copy, SKU and pricing table, and the AI Credit Pack top-up notification flow for Dubber on Crexendo Marketplace.">
+<meta name="robots" content="noindex">
+<title>Dubber on Crexendo Marketplace: SKU Gridwall and Product Page Design</title>
+<style>
+:root{
+  --vz-red:#2f80c0; --vz-red-deep:#1d5f93; --black:#000; --ink:#1b1d1f; --muted:#5b5f63; --faint:#8a8e92;
+  --line:#d8dada; --line-soft:#ececec; --bg:#f6f6f6; --paper:#fff;
+  --d-navy:#001d3d; --d-navy-2:#003169; --d-green:#2cb85a; --d-green-deep:#25994b;
+  --tbd-bg:#fff4d6; --tbd-ink:#7a4b00; --tbd-line:#f0c75e;
+  --radius:10px;
+  --sans:"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand img{height:40px;display:block}
+.publisher{margin:0;text-align:right;font-size:13px;color:var(--muted);line-height:1.35}
+.publisher strong{color:var(--ink);font-weight:700}
+.hero{background:var(--black);color:#fff;padding:56px 0 48px;border-bottom:6px solid var(--vz-red)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#bbb;margin:0 0 10px}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:0 0 18px;font-weight:700;letter-spacing:-.01em;max-width:900px}
+.hero p{max-width:760px;color:#ddd;font-size:18px;margin:0 0 12px}
+.hero .meta{font-size:13px;color:#aaa;margin-top:18px}
+nav.toc{background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0;padding:12px 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;counter-reset:t}
+nav.toc li{counter-increment:t}
+nav.toc li::before{content:counter(t) ". ";color:var(--vz-red);font-weight:700}
+nav.toc a{text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+section.block{padding:56px 0;border-bottom:1px solid var(--line-soft)}
+section.block:nth-of-type(even){background:#fcfcfc}
+h2{font-size:clamp(24px,3vw,34px);margin:0 0 8px;letter-spacing:-.01em;line-height:1.15}
+h2 .num{color:var(--vz-red);margin-right:10px}
+h3{font-size:20px;margin:32px 0 10px}
+h4{font-size:16px;margin:20px 0 6px}
+.lede{color:var(--muted);max-width:820px;margin:0 0 24px;font-size:17px}
+.note{font-size:14px;color:var(--muted)}
+.tbd{background:var(--tbd-bg);color:var(--tbd-ink);border:1px dashed var(--tbd-line);border-radius:4px;padding:0 4px;font-size:.92em;font-weight:600}
+.intro{max-width:820px;font-size:17px}
+.intro p{margin:0 0 14px}
+.callout{border-left:4px solid var(--vz-red);background:#fff;padding:14px 18px;margin:18px 0;max-width:900px;box-shadow:0 1px 0 var(--line-soft)}
+.gw-bar{display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px;font-size:14px;color:var(--muted)}
+.gw-bar .btns span{display:inline-block;border:1px solid var(--black);border-radius:999px;padding:6px 16px;margin-left:8px;color:var(--black);font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;position:relative;min-height:400px}
+.tile .promo{background:var(--black);color:#fff;font-size:12px;font-weight:700;padding:6px 14px;letter-spacing:.02em}
+.tile .promo.none{background:transparent;color:var(--faint);font-weight:400;border-bottom:1px dashed var(--line)}
+.tile .logo{height:120px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line-soft);padding:16px}
+.tile .logo img{max-height:56px;max-width:80%}
+.tile .body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.tile .name{font-weight:700;font-size:18px;margin:0 0 6px;line-height:1.2}
+.tile .desc{font-size:14px;color:var(--ink);margin:0 0 12px;flex:1}
+.tile .price1{font-size:15px;font-weight:700;margin:0}
+.tile .price2{font-size:12px;color:var(--muted);margin:2px 0 14px}
+.tile .cta{display:inline-block;text-align:center;background:var(--black);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;text-decoration:none}
+.tile .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);background:#fafafa}
+.tile.group{border:2px solid var(--black)}
+.tile .kind{position:absolute;top:44px;right:10px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;background:var(--d-navy);color:#fff;padding:2px 7px;border-radius:3px}
+.tile .kind.addon{background:var(--d-green-deep)}
+.tile.bolton{border:2px dashed var(--d-green-deep)}
+.tile .req{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--d-green-deep);padding:3px 8px;border-radius:3px;margin:0 0 8px}
+.sublabel{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:18px 0 10px;color:var(--d-navy)}
+.sublabel.addon{color:var(--d-green-deep)}
+.badge-addon{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:var(--d-green-deep);color:#fff;padding:2px 7px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.plan.addon{border:2px dashed var(--d-green-deep)}
+.pdesc .lead{font-weight:400;background:#eef7f1;padding:8px 10px;border-radius:4px}
+.tile .sku{font-size:12px;color:var(--muted);margin:0 0 8px}
+thead code{background:#333;color:#fff}
+.counts{font-size:12px;color:var(--faint);margin:6px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--black);color:#fff;font-weight:700;border-bottom:0}
+tbody tr:nth-child(even) td{background:#fafafa}
+td.y{font-weight:700}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+.tscroll table{min-width:720px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f1f1f1;padding:1px 5px;border-radius:3px}
+.pdp{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.pdp .crumbs{font-size:12px;color:var(--muted);padding:12px 24px;border-bottom:1px solid var(--line-soft)}
+.pdp .top{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;padding:28px 24px}
+.pdp .top .pic{border:1px solid var(--line-soft);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;min-height:240px;background:#fff}
+.pdp .top .pic img{max-width:60%}
+.pdp h3.ptitle{font-size:28px;margin:0 0 6px}
+.pdp .tag{color:var(--muted);margin:0 0 18px}
+.plan-pick{display:grid;gap:10px;margin:0 0 16px}
+.plan{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.plan.sel{border:2px solid var(--black)}
+.plan b{display:block;font-size:15px}
+.plan .p{font-weight:700;white-space:nowrap}
+.qty{display:flex;gap:12px;align-items:center;font-size:14px;margin:6px 0 16px}
+.qty span.box{border:1px solid var(--line);border-radius:6px;padding:6px 14px}
+.btn-red{display:inline-block;background:var(--black);color:#fff;border-radius:999px;padding:12px 28px;font-weight:700;text-decoration:none;font-size:15px}
+.btn-out{display:inline-block;border:1px solid var(--black);color:var(--black);border-radius:999px;padding:11px 24px;font-weight:700;text-decoration:none;font-size:15px;margin-left:8px}
+.tabs{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs span{padding:14px 20px;font-weight:700;font-size:14px;white-space:nowrap;border-bottom:4px solid transparent}
+.tabs span.on{border-bottom-color:var(--vz-red)}
+.pdp .sec{padding:26px 24px;border-bottom:1px solid var(--line-soft)}
+.pdp .sec:last-child{border-bottom:0}
+.pdp .sec h4{font-size:20px;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px;background:#fff}
+.card h5{font-size:16px;margin:0 0 8px}
+.card p,.card li{font-size:14px}
+.card ul{padding-left:18px;margin:8px 0 0}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 24px;font-size:14px}
+.res div b{display:block}
+.legal{font-size:12px;color:var(--muted)}
+.flow-svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;max-width:960px}
+.steps li{counter-increment:s;position:relative;padding:12px 16px 12px 56px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--vz-red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mail{max-width:680px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.mail .chrome{background:#f2f2f2;padding:12px 16px;font-size:13px;border-bottom:1px solid var(--line)}
+.mail .chrome div{margin:2px 0}
+.mail .chrome b{display:inline-block;width:64px;color:var(--muted);font-weight:600}
+.mail .m-head{background:var(--d-navy);padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+.mail .m-head img{height:30px;background:#fff;border-radius:4px;padding:3px 6px}
+.mail .m-head span{color:#cfe0f2;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mail .m-body{padding:24px;font-size:15px}
+.mail .m-body h5{font-size:22px;margin:0 0 12px;line-height:1.25}
+.meter{height:12px;background:#e9eef3;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;background:var(--vz-red);width:14%}
+.kv{width:100%;font-size:14px;margin:14px 0}
+.kv td{border-bottom:1px solid var(--line-soft);padding:7px 0;background:#fff!important}
+.kv td:last-child{text-align:right;font-weight:700}
+.mail .cta{display:inline-block;background:var(--d-green-deep);color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:6px;margin:8px 0 6px}
+.mail .m-foot{background:#f7f7f7;padding:16px 24px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.ph-table td:first-child{white-space:nowrap;font-weight:700;color:var(--vz-red-deep)}
+footer.site{padding:32px 0 48px;font-size:13px;color:var(--muted)}
+@media (max-width:820px){.pdp .top,.two{grid-template-columns:1fr}.publisher{font-size:12px}}
+@media print{header.site{position:static}}
+.tile .inc-h{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px;color:var(--ink)}
+.tile .inc{margin:0 0 14px;padding-left:16px;font-size:13px;color:var(--ink)}
+.tile .inc li{margin:0 0 3px}
+.tile .desc{flex:0 0 auto}
+.tile .inc{flex:1}
+.incl{border:1px solid var(--line);border-radius:10px;margin:0 0 18px;overflow:hidden;background:#fff}
+.incl > h5{margin:0;padding:12px 16px;background:var(--d-navy);color:#fff;font-size:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.incl > h5 span{font-weight:400;color:#cfe0f2;font-size:13px}
+.incl table{font-size:13.5px}
+.incl td:first-child{width:200px;font-weight:700;background:#fafafa!important}
+.src{font-size:11px;color:var(--faint);white-space:nowrap}
+.srclist li{font-size:13px;margin:0 0 4px}
+.pdesc{border-left:3px solid #2f80c0;background:#fafafa;padding:12px 16px;margin:14px 0;border-radius:4px}.pdesc h5{font-size:16px;margin:0 0 8px}.pdesc h5 code{font-size:12px;margin-left:6px}.pdesc p{font-size:14px;margin:0 0 8px}
+.hours{padding:14px 16px 4px;border-top:1px solid var(--line)}
+.hours h6{font-size:15px;margin:0 0 10px;color:var(--d-navy)}
+.hours table{font-size:13.5px;min-width:560px}
+.hours thead th{text-align:right;vertical-align:bottom}
+.hours thead th:first-child{text-align:left}
+.hours th span{display:block;font-weight:400;font-size:11.5px;opacity:.8;margin-top:2px}
+.hours tbody th{text-align:left;font-weight:400;background:#fafafa}
+.hours tbody td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.hours .note{margin:8px 0 10px}
+.hours thead th:first-child,.hours tbody th{position:sticky;left:0;z-index:1}
+.hours thead th:first-child{background:var(--black)}
+@media (max-width:640px){.hours tbody th{min-width:150px;max-width:170px}.hours table{min-width:520px}}
+.incl .hours td:first-child{width:auto;background:transparent!important}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="https://www.dubber.net/" rel="noopener"><img src="../dubber-ai-logo.png" alt="Dubber"></a>
+<p class="publisher"><strong>Adrian D</strong><br>Dubber on Crexendo Marketplace: SKU Gridwall and Product Page Design</p></div></header>
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Crexendo Marketplace &middot; Partner listing design</p>
+<h1>Dubber on Crexendo Marketplace: SKU Gridwall and Product Page Design</h1>
+<p>Gridwall tiles, product detail page copy, SKU and list-price data, and the AI Credit Pack top-up flow for the Dubber SKUs Crexendo will sell on Marketplace.</p>
+<p class="meta">Draft for Crexendo review &middot; SKUs from the Dubber SKU schedule (V1.15, 22/09/2026); list prices (MSRP) from the Price List in the Dubber and Crexendo Master Framework Agreement &middot; Items marked <span class="tbd">[TBD]</span> still need a value</p>
+</div></div>
+<nav class="toc" aria-label="Contents"><div class="wrap"><ol>
+<li><a href="#intro">Introduction</a></li><li><a href="#gridwall">Gridwall tiles</a></li><li><a href="#pdp">Product detail page</a></li>
+<li><a href="#skus">SKU and price table</a></li><li><a href="#catalog">Catalog field sheet</a></li><li><a href="#topup">Top-up notification flow</a></li>
+<li><a href="#email">Email mocks</a></li><li><a href="#placeholders">Items to confirm</a></li></ol></div></nav>
+<main>
+<section class="block" id="intro"><div class="wrap">
+<h2><span class="num">1</span>Introduction</h2>
+<div class="intro">
+<p>This document sets out Dubber&rsquo;s proposed gridwall and product page content for the Dubber SKUs on Crexendo Marketplace. Crexendo Marketplace is where NetSapiens service providers discover and activate partner solutions, so the content is written to be read by a service provider as well as by the end customer. Crexendo can reshape the layout to its own listing templates. Which fields its catalog needs is [TBD] (section 8).</p>
+<p>SKU part numbers, product names, units, AI Credit inclusions and list prices (US dollars) are taken from the Dubber SKU schedule. Product descriptions are Dubber&rsquo;s official copy, and usage rates follow the <a href="../">Dubber AI Credits guide</a>. Items we need to confirm with Crexendo, such as catalog IDs and commercial terms, are marked <span class="tbd">[TBD]</span> and listed in section 8.</p>
+<p>The document also shows how customers stay topped up without interruption. When an account&rsquo;s AI Credits run low, the Dubber Notification Centre emails the people the customer has chosen, with a link to the Dubber listing on Crexendo Marketplace to add an AI Credit Pack. Once the order is fulfilled, the credits are added to the account&rsquo;s shared balance.</p>
+<p class="note">Terminology: &ldquo;AI Credits&rdquo; and &ldquo;tokens&rdquo; refer to the same unit; customer-facing copy uses AI Credits.</p>
+</div>
+<div class="callout"><strong>What's covered.</strong> The Marketplace SKUs are two base plans (Dubber Notes: Standard and Dubber Unified Capture), one add-on (Dubber Notes: Compliance AI, a bolt-on for Dubber Unified Capture) and four Token Packs (AI Credit Packs). The page follows the Marketplace listing format: gridwall tiles, plan selector, Overview, Benefits, Compare plans, Use Cases and Resources.</div>
+</div></section>
+
+<section class="block" id="gridwall"><div class="wrap">
+<h2><span class="num">2</span>Gridwall tiles</h2>
+<p class="lede">Each gridwall tile shows an optional promo banner, the logo, the product name, a one-line description of about 100 to 120 characters, a &ldquo;Starting at&rdquo; price line with &ldquo;Plus Applicable Taxes and Fees&rdquo;, and the filter tags (Category and Solution type). The first tile is the recommended Dubber group tile. Below it are the SKU tiles in two groups: the two base plans and the Compliance AI add-on, then the four AI Credit Packs.</p>
+<h3>Recommended: one Dubber group tile</h3>
+<div class="gw-bar"><span>Crexendo Marketplace &middot; Showing results</span><span class="btns"><span>Filter</span><span>Sort</span></span></div>
+<div class="grid">
+<article class="tile group"><div class="promo none">Promo banner: <span class="tbd">[TBD: Crexendo promo, or none]</span></div>
+<div class="logo"><img src="../dubber-ai-logo.png" alt="Dubber"></div><div class="body">
+<p class="name">Dubber</p><p class="desc">Secure call recording plus the AI Notetaker for calls and meetings, with compliance-grade capture. No bots.</p>
+<div class="chips"><span class="chip">Communication and Collaboration</span><span class="chip">Productivity and Collaboration</span><span class="chip">Professional Services</span></div>
+<p class="price1">Starting at $14.95/user/mo</p><p class="price2">Plus Applicable Taxes and Fees</p>
+<a class="cta" href="#pdp">Learn more</a><p class="counts">Description: 107 characters</p></div></article>
+</div>
+<h3>Group 1: Plans and add-on</h3>
+<p class="note">Priced per user per month. Customers choose one of the two base plans. Dubber Notes: Compliance AI is not a standalone plan: it's a bolt-on that customers add to Dubber Unified Capture.</p>
+<p class="sublabel">Base plans</p>
+<div class="grid">
+<article class="tile"><div class="promo none">Promo: <span class="tbd">[TBD: Crexendo promo, or none]</span></div><span class="kind">Plan</span>
+<div class="logo"><img src="../dubber-ai-logo.png" alt="Dubber"></div><div class="body">
+<p class="name">Dubber Notes: Standard (AI Notetaker for calls and meetings)</p><p class="sku">Part number: <code>DN_T_01</code></p><p class="desc">Not your average AI Notetaker. Secure call recording plus AI Notes with chapters, actions and complaints. No bots.</p>
+<p class="inc-h">What's included</p><ul class="inc"><li>Trusted and secure call recording, indicative 7 hours per user/month, kept for 7 years</li><li>AI Notes: call summaries with chapters, actions and complaints, sent to people you choose</li><li>Configurable triggers send notes and alerts to a CRO or CEO, compliance officer, sales manager or HR manager</li><li>No bots. Nothing to add to your meetings</li><li>Dubber AI Portal: centralised storage and tagging, easy to organise, search and access securely</li><li>Custom use-case configuration out of the box: Notes triggers, Sales Playbooks, Service Workflow</li><li>11,100 AI tokens per user each month</li><li>Upgrade to advanced self-configurable Voice AI features when you need them</li><li>Dubber mobile app for iOS and Android</li></ul>
+<p class="price1">$14.95/user/mo</p><p class="price2">List price. Plus Applicable Taxes and Fees.</p><a class="cta" href="#included-DN_T_01">Learn more</a></div></article><article class="tile"><div class="promo none">Promo: <span class="tbd">[TBD: Crexendo promo, or none]</span></div><span class="kind">Plan</span>
+<div class="logo"><img src="../dubber-ai-logo.png" alt="Dubber"></div><div class="body">
+<p class="name">Dubber Unified Capture</p><p class="sku">Part number: <code>DUR_T_01</code></p><p class="desc">Compliance-grade call recording with 7-year retention, SSO, MFA, audit reporting and legal hold. AI via the add-on.</p>
+<p class="inc-h">What's included</p><ul class="inc"><li>Compliance-grade call recording</li><li>AI features with the Dubber Notes: Compliance AI add-on</li><li>7-year retention, team management, SSO, MFA, audit reporting and legal hold</li><li>Dubber AI Portal: centralised storage and tagging</li><li>ISO/IEC 27001 and ISO 22301 certified; AES-256 encryption</li><li>Designed to help you meet GDPR, HIPAA, PCI DSS and MiFID II</li><li>Fair Use allowance: 10 hours per user/month</li></ul>
+<p class="price1">$19.95/user/mo</p><p class="price2">List price. Plus Applicable Taxes and Fees.</p><a class="cta" href="#included-DUR_T_01">Learn more</a></div></article>
+</div>
+<p class="sublabel addon">Add-on &middot; bolt-on for Dubber Unified Capture (DUR_T_01)</p>
+<div class="grid">
+<article class="tile bolton"><div class="promo none">Promo: <span class="tbd">[TBD: Crexendo promo, or none]</span></div><span class="kind addon">Add-on</span>
+<div class="logo"><img src="../dubber-ai-logo.png" alt="Dubber"></div><div class="body">
+<p class="req">Bolt-on for Dubber Unified Capture</p><p class="name">Dubber Notes: Compliance AI</p><p class="sku">Part number: <code>DN_A_01</code></p><p class="desc">Not your average AI Notetaker. Adds AI Notes with actions and complaints to Unified Capture. No bots, nothing to add.</p>
+<p class="inc-h">What's included</p><ul class="inc"><li>Brings the AI Notetaker for calls and meetings to Dubber Unified Capture</li><li>Every call summarised automatically, with actions and complaints</li><li>Choose who receives summaries: sales managers, support managers or the C-suite</li><li>Configurable triggers send notes and alerts to the people who can act</li><li>No bots. Nothing to add to your meetings</li><li>Turn self-configurable advanced AI options on and off</li><li>11,700 AI tokens per user each month</li><li>Sits on Dubber Unified Capture, not a standalone recording plan</li></ul>
+<p class="price1">+$15.95/user/mo add-on</p><p class="price2">Requires Dubber Unified Capture (DUR_T_01, $19.95/user/mo). Together $35.90/user/mo list. Plus Applicable Taxes and Fees.</p><a class="cta" href="#included-DN_A_01">Add to Unified Capture</a></div></article>
+</div>
+<h3>Group 2: Token Packs (AI Credit Packs)</h3>
+<p class="note">One tile per pack. Packs are available on accounts with a Dubber Notes plan (Dubber Notes: Standard, or Dubber Unified Capture with the Compliance AI add-on). Customers buy a pack when the account goes past its monthly allowance: longer call hours, Full Notes, AI Moments, Insight Agent or a busy season. Credits sit in a single shared balance for the whole business, and unused credits roll over for as long as the agreement runs. See <a href="#pack-use-cases">AI Credit Packs: use cases</a>.</p>
+<div class="grid" style="margin-top:14px">
+<article class="tile"><div class="promo none">Promo: <span class="tbd">[TBD: Crexendo promo, or none]</span></div><span class="kind addon">Add-on</span>
+<div class="logo"><img src="../dubber-ai-logo.png" alt="Dubber"></div><div class="body">
+<p class="name">Token Pack: SMB</p><p class="sku">Part number: <code>SMB_A_01</code></p><p class="desc">When you want more of the insight, you can add Dubber Notes, the AI Notetaker for calls and meetings.</p>
+<p class="inc-h">What's included</p><ul class="inc"><li>70,000 AI credits</li><li>About 90 hrs of Notes, 44 hrs of Full Notes, 20 hrs of Full Notes + Comprehensive AI</li><li>Single shared balance for your whole business, nothing to allocate user by user</li><li>Requires a Dubber Notes plan (Standard, or Unified Capture + Compliance AI)</li><li>Unused credits roll over for as long as your agreement runs</li><li>Use for Notes, BI tools, Sales Playbooks, Service Workflows, HR Moments and more</li><li>Entry-level pack: start small and add more as you see the value</li></ul>
+<p class="price1">$85.00 per pack</p><p class="price2">List price. Plus Applicable Taxes and Fees.</p><a class="cta" href="#included-SMB_A_01">Add to cart</a></div></article><article class="tile"><div class="promo none">Promo: <span class="tbd">[TBD: Crexendo promo, or none]</span></div><span class="kind addon">Add-on</span>
+<div class="logo"><img src="../dubber-ai-logo.png" alt="Dubber"></div><div class="body">
+<p class="name">Token Pack: Business</p><p class="sku">Part number: <code>BUS_A_01</code></p><p class="desc">When you want more of the insight, you can add Dubber Notes, the AI Notetaker for calls and meetings.</p>
+<p class="inc-h">What's included</p><ul class="inc"><li>195,000 AI credits</li><li>About 250 hrs of Notes, 124 hrs of Full Notes, 57 hrs of Full Notes + Comprehensive AI</li><li>Single shared balance for your whole business, nothing to allocate user by user</li><li>Requires a Dubber Notes plan (Standard, or Unified Capture + Compliance AI)</li><li>Unused credits roll over for as long as your agreement runs</li><li>Use for Notes, BI tools, Sales Playbooks, Service Workflows, HR Moments and more</li><li>Larger packs cost less per credit</li></ul>
+<p class="price1">$225.00 per pack</p><p class="price2">List price. Plus Applicable Taxes and Fees.</p><a class="cta" href="#included-BUS_A_01">Add to cart</a></div></article><article class="tile"><div class="promo none">Promo: <span class="tbd">[TBD: Crexendo promo, or none]</span></div><span class="kind addon">Add-on</span>
+<div class="logo"><img src="../dubber-ai-logo.png" alt="Dubber"></div><div class="body">
+<p class="name">Token Pack: Business Plus +</p><p class="sku">Part number: <code>BUSP_A_01</code></p><p class="desc">When you want more of the insight, you can add Dubber Notes, the AI Notetaker for calls and meetings.</p>
+<p class="inc-h">What's included</p><ul class="inc"><li>450,000 AI credits</li><li>About 578 hrs of Notes, 285 hrs of Full Notes, 131 hrs of Full Notes + Comprehensive AI</li><li>Single shared balance for your whole business, nothing to allocate user by user</li><li>Requires a Dubber Notes plan (Standard, or Unified Capture + Compliance AI)</li><li>Unused credits roll over for as long as your agreement runs</li><li>Use for Notes, BI tools, Sales Playbooks, Service Workflows, HR Moments and more</li><li>Larger packs cost less per credit</li></ul>
+<p class="price1">$500.00 per pack</p><p class="price2">List price. Plus Applicable Taxes and Fees.</p><a class="cta" href="#included-BUSP_A_01">Add to cart</a></div></article><article class="tile"><div class="promo none">Promo: <span class="tbd">[TBD: Crexendo promo, or none]</span></div><span class="kind addon">Add-on</span>
+<div class="logo"><img src="../dubber-ai-logo.png" alt="Dubber"></div><div class="body">
+<p class="name">Token Pack: Enterprise</p><p class="sku">Part number: <code>ENT_A_01</code></p><p class="desc">When you want more of the insight, you can add Dubber Notes, the AI Notetaker for calls and meetings.</p>
+<p class="inc-h">What's included</p><ul class="inc"><li>1,000,000 AI credits</li><li>About 1,285 hrs of Notes, 634 hrs of Full Notes, 291 hrs of Full Notes + Comprehensive AI</li><li>Single shared balance for your whole business, nothing to allocate user by user</li><li>Requires a Dubber Notes plan (Standard, or Unified Capture + Compliance AI)</li><li>Unused credits roll over for as long as your agreement runs</li><li>Use for Notes, BI tools, Sales Playbooks, Service Workflows, HR Moments and more</li><li>Lowest cost per credit</li></ul>
+<p class="price1">$1,000.00 per pack</p><p class="price2">List price. Plus Applicable Taxes and Fees.</p><a class="cta" href="#included-ENT_A_01">Add to cart</a></div></article>
+</div></div></section>
+
+<section class="block" id="pdp"><div class="wrap">
+<h2><span class="num">3</span>Product detail page</h2>
+<p class="lede">The page runs in Marketplace listing order: hero and plan selector, then Overview, Benefits (one card per plan with a summary list), Compare plans (a feature-by-plan table ending in an MSRP row), Use Cases and Resources (links and contacts). The Dubber copy is ready to paste in.</p>
+<div class="pdp">
+<div class="crumbs">Business &rsaquo; Shop &rsaquo; Marketplace &rsaquo; Dubber &nbsp;&middot;&nbsp; URL: <code>/marketplace/<span class="tbd">[TBD: slug, e.g. dubber]</span></code></div>
+<div class="top">
+<div class="pic"><img src="../dubber-ai-logo.png" alt="Dubber"></div>
+<div>
+<h3 class="ptitle">Dubber</h3>
+<p class="tag">Secure call recording plus the AI Notetaker for calls and meetings, with compliance-grade capture. No bots.</p>
+<p style="font-size:14px;margin:0 0 6px;font-weight:700">Choose a base plan</p>
+<div class="plan-pick"><div class="plan sel"><div><b>Dubber Notes: Standard (AI Notetaker for calls and meetings)</b><code>DN_T_01</code> &middot; Per user / month &middot; term <span class="tbd">[TBD: commitment]</span><br><span class="note">Not your average AI Notetaker. Secure call recording plus AI Notes with chapters, actions and complaints. No bots. <a href="#included-DN_T_01">What&rsquo;s included</a></span></div><div class="p">$14.95</div></div><div class="plan"><div><b>Dubber Unified Capture</b><code>DUR_T_01</code> &middot; Per user / month &middot; term <span class="tbd">[TBD: commitment]</span><br><span class="note">Compliance-grade call recording with 7-year retention, SSO, MFA, audit reporting and legal hold. AI via the add-on. <a href="#included-DUR_T_01">What&rsquo;s included</a></span></div><div class="p">$19.95</div></div></div>
+<p style="font-size:14px;margin:0 0 6px;font-weight:700">Add-on for Dubber Unified Capture</p>
+<div class="plan-pick"><div class="plan addon"><div><b>Dubber Notes: Compliance AI<span class="badge-addon">Add-on</span></b><code>DN_A_01</code> &middot; per user / month &middot; <b style="display:inline;font-size:14px">requires Dubber Unified Capture (DUR_T_01)</b><br><span class="note">Bolt-on for Dubber Unified Capture users. Not a standalone plan. Not your average AI Notetaker. Adds AI Notes with actions and complaints to Unified Capture. No bots, nothing to add. <a href="#included-DN_A_01">What&rsquo;s included</a></span></div><div class="p">+$15.95<br><span class="note" style="font-weight:400">add-on</span></div></div></div>
+<p style="font-size:14px;margin:0 0 6px;font-weight:700">Add-ons: Token Packs (per pack)</p>
+<div class="plan-pick"><div class="plan"><div><b>Token Pack: SMB</b><code>SMB_A_01</code> &middot; 70,000 AI credits &middot; single shared balance, rolls over for the agreement term &middot; <a href="#included-packs">What&rsquo;s included</a></div><div class="p">$85.00</div></div><div class="plan"><div><b>Token Pack: Business</b><code>BUS_A_01</code> &middot; 195,000 AI credits &middot; single shared balance, rolls over for the agreement term &middot; <a href="#included-packs">What&rsquo;s included</a></div><div class="p">$225.00</div></div><div class="plan"><div><b>Token Pack: Business Plus +</b><code>BUSP_A_01</code> &middot; 450,000 AI credits &middot; single shared balance, rolls over for the agreement term &middot; <a href="#included-packs">What&rsquo;s included</a></div><div class="p">$500.00</div></div><div class="plan"><div><b>Token Pack: Enterprise</b><code>ENT_A_01</code> &middot; 1,000,000 AI credits &middot; single shared balance, rolls over for the agreement term &middot; <a href="#included-packs">What&rsquo;s included</a></div><div class="p">$1,000.00</div></div></div>
+<div class="qty">Users <span class="box">1 &ndash; <span class="tbd">[TBD: max]</span></span></div>
+<a class="btn-red" href="#skus">Add to cart</a><a class="btn-out" href="#skus">Compare plans</a>
+<p class="legal" style="margin-top:12px">List prices in US dollars, per user per month for plans and per pack for AI Credit Packs. Plus Applicable Taxes and Fees. Fair Use Policy applies to all SKUs. Terms: Dubber terms of service (link to follow)</p>
+</div></div>
+<div class="tabs"><span class="on">Overview</span><span>Benefits</span><span>Compare plans</span><span>Use Cases</span><span>Resources</span></div>
+
+<div class="sec"><h4>Overview</h4>
+<p>Dubber helps organisations improve sales performance, reduce costs and maintain compliance, with trusted and secure call recording and the AI Notetaker for calls and meetings. Choose a plan below, then add Token Packs when you want more of the insight. Each product description is ready to use as the listing copy for its SKU.</p>
+<div class="pdesc" id="desc-DN_T_01"><h5>Dubber Notes: Standard (AI Notetaker for calls and meetings) <code>DN_T_01</code></h5><p>Not your average AI Notetaker. Trusted and secure call recording combined with Dubber AI&rsquo;s advanced Notes features, the AI Notetaker for calls and meetings, that allow you to configure call summaries to be sent to people you choose, including chapters, actions and complaints, ensuring they get to the right people so they know what is important on the calls within the business. No bots. Nothing to add to your meetings. There is also the flexibility to upgrade to advanced self-configurable Voice AI features when you need them. Dubber helps organisations improve sales performance, reduce costs and maintain compliance, while providing a secure experience for managing call recordings and advanced Voice AI options. The Dubber AI Portal includes Centralised Storage and tagging capabilities, making recordings easy to organise, search and access securely. Ideal for organisations looking for reliable, secure call recording today, with the flexibility to unlock powerful AI capabilities as their needs evolve.</p><p>Configure your AI Notetaker by role and by the outcomes you care about. With easily configurable triggers, notes and alerts can go to a CRO or CEO, a compliance officer, a sales manager or an HR manager when something that matters is said: a sales opportunity, a missed disclosure, an urgent customer request, or inappropriate language, so they get to the right people, the people who can act. Custom use-case configuration comes out of the box, including self-configurable Notes triggers, Sales Playbooks and Service Workflow.</p><p>This plan includes 11,100 AI tokens each month, with room to add Sales Playbooks, Service Workflow and other Dubber AI capabilities as you see the value.</p></div>
+<div class="pdesc" id="desc-DUR_T_01"><h5>Dubber Unified Capture <code>DUR_T_01</code></h5><p>Compliance-grade call recording trusted by some of the world&rsquo;s largest and most security-conscious organisations, with advanced AI capabilities, available with the Dubber Notes: Compliance AI add-on, that help you understand what&rsquo;s being discussed across your business. Add Dubber Notes: Compliance AI to combine secure, compliant call recording with configurable AI-powered summaries, actions and insights to help improve sales performance, reduce costs and maintain compliance. With the add-on, the platform provides a broad range of Voice AI capabilities designed to turn conversations into valuable business intelligence, fully configurable by the users. The package includes 7-year retention, team management, SSO, MFA, audit reporting and legal hold, giving organisations the control, security and visibility they need to manage business conversations confidently and at scale.</p><p>The Dubber AI Portal includes Centralised Storage and tagging capabilities, making recordings easy to organise, search and access securely.</p><p>Dubber is independently certified to ISO/IEC 27001 and ISO 22301. Unified Call Recording for Microsoft Teams holds Microsoft 365 Certification. Recordings use AES-256 encryption. Designed to help you meet GDPR, HIPAA, PCI DSS and MiFID II. See certificates and request documents in the Dubber Trust Centre at <a href="https://trust.dubber.net/" rel="noopener">https://trust.dubber.net/</a>.</p></div>
+<div class="pdesc" id="desc-DN_A_01"><h5>Dubber Notes: Compliance AI <code>DN_A_01</code><span class="badge-addon">Add-on</span> <span class="note">bolt-on for Dubber Unified Capture (DUR_T_01)</span></h5><p class="lead"><b>Bolt-on for Dubber Unified Capture users.</b> Dubber Notes: Compliance AI is an add-on, priced per user on top of Dubber Unified Capture (DUR_T_01), not a standalone plan. List price: $19.95 Unified Capture + $15.95 Compliance AI = $35.90 per user/month.</p><p>Not your average AI Notetaker. Turn your recorded conversations into business intelligence. This add-on brings the AI Notetaker for calls and meetings to your Dubber Unified Capture plan. No bots. Nothing to add to your meetings. Every call is summarised automatically, complete with actions and complaints, and users can configure who receives the summaries, such as sales managers, support managers or the C-suite, ensuring they get to the right people and helping you understand your business. This feature is also easy to upgrade, so you can turn on and off the wide range of self-configurable advanced AI options.</p><p>Configure your AI Notetaker by role and by the outcomes you care about. With easily configurable triggers, notes and alerts can go to a CRO or CEO, a compliance officer, a sales manager or an HR manager when something that matters is said: a sales opportunity, a missed disclosure, an urgent customer request, or inappropriate language, so they get to the right people, the people who can act. Custom use-case configuration comes out of the box, including self-configurable Notes triggers, Sales Playbooks and Service Workflow.</p><p>This plan includes 11,700 AI tokens each month. Start small and add more credits as you see the value. It is designed to sit on Dubber Unified Capture, not as a standalone recording plan. See certificates and request documents in the Dubber Trust Centre at <a href="https://trust.dubber.net/" rel="noopener">https://trust.dubber.net/</a>.</p></div>
+<div class="pdesc" id="desc-packs"><h5>Token Packs <code>SMB_A_01</code> <code>BUS_A_01</code> <code>BUSP_A_01</code> <code>ENT_A_01</code></h5><p>When you want more of the insight, you can add Dubber Notes, the AI Notetaker for calls and meetings.</p><p>Credits can be used to enable Dubber Notes, the AI Notetaker for calls and meetings, which is a concise summary of calls including actions and complaints, BI (Business Intelligence) tools, graphs, Sales Playbooks, Processes and Close moments for understanding what gets results in sales, mapping sales teams performance, Service and Support Workflows, HR Moments for ensuring the business remains compliant and much more. Notes is configurable by role and by the outcomes you care about, with custom use-case configuration out of the box, so summaries get to the right people.</p><p>Simple to buy, simple to use. Credits sit in a single shared balance for your whole business, with nothing to allocate user by user. Unused credits roll over for as long as your agreement runs, and larger packs cost less per credit. Add more credits as you see the value. See the plan price in Crexendo Marketplace for the current pack price and credit volume.</p>
+<p class="note">SMB pack (SMB_A_01) listing: in place of &ldquo;Add more credits as you see the value.&rdquo;, use &ldquo;Start small with this entry-level pack and add more credits as you see the value.&rdquo;</p></div>
+</div>
+
+<div class="sec"><h4>Benefits</h4><div class="cards">
+<div class="card"><h5>Dubber Notes: Standard</h5><p>Not your average AI Notetaker. Trusted and secure call recording combined with Dubber AI&rsquo;s advanced Notes features. No bots. Nothing to add to your meetings.</p><p><b>Summary:</b></p><ul><li>Call summaries with chapters, actions and complaints, sent to people you choose</li><li>Configurable triggers send notes and alerts to a CRO or CEO, compliance officer, sales manager or HR manager when a sales opportunity, missed disclosure, urgent customer request or inappropriate language comes up</li><li>Custom use-case configuration out of the box: self-configurable Notes triggers, Sales Playbooks and Service Workflow</li><li>Dubber AI Portal with centralised storage and tagging, so recordings are easy to organise, search and access securely</li><li>11,100 AI tokens per user each month, covering an indicative 7 hours of Standard Notes</li><li>Flexibility to upgrade to advanced self-configurable Voice AI features when you need them</li><li>7-year retention and the Dubber mobile app for iOS and Android</li></ul></div>
+<div class="card"><h5>Dubber Unified Capture</h5><p>Compliance-grade call recording trusted by some of the world&rsquo;s largest and most security-conscious organisations.</p><p><b>Summary:</b></p><ul><li>Secure, compliant call recording; AI features with the Dubber Notes: Compliance AI add-on</li><li>7-year retention, team management, SSO, MFA, audit reporting and legal hold</li><li>Dubber AI Portal with centralised storage and tagging</li><li>Independently certified to ISO/IEC 27001 and ISO 22301; AES-256 encryption</li><li>Designed to help you meet GDPR, HIPAA, PCI DSS and MiFID II</li><li>Fair Use allowance of 10 hours per user each month</li></ul></div>
+<div class="card"><h5>Dubber Notes: Compliance AI<span class="badge-addon">Add-on</span></h5><p><b>Bolt-on for Dubber Unified Capture users.</b></p><p>Turn your recorded conversations into business intelligence. This add-on brings the AI Notetaker for calls and meetings to your Dubber Unified Capture plan.</p><p><b>Summary:</b></p><ul><li>Every call summarised automatically, complete with actions and complaints</li><li>Users configure who receives summaries, such as sales managers, support managers or the C-suite</li><li>Configurable triggers, Notes triggers, Sales Playbooks and Service Workflow out of the box</li><li>Turn the wide range of self-configurable advanced AI options on and off</li><li>11,700 AI tokens per user each month, covering an indicative 7 hours of Compliance Notes</li><li>Designed to sit on Dubber Unified Capture, not as a standalone recording plan</li></ul></div>
+<div class="card"><h5>Token Packs</h5><p>Simple to buy, simple to use. When you want more of the insight, add credits.</p><p><b>Summary:</b></p><ul><li>Packs from 70,000 to 1,000,000 AI credits</li><li>A single shared balance for your whole business, with nothing to allocate user by user</li><li>Unused credits roll over for as long as your agreement runs</li><li>Larger packs cost less per credit</li><li>Use credits for Notes, BI tools, graphs, Sales Playbooks, Sales Process and Close moments, Service and Support Workflows, HR Moments and more</li></ul></div>
+</div></div>
+
+<div class="sec" id="whats-included"><h4>What's included, by SKU</h4>
+<p class="note" style="margin:0 0 14px">A full breakdown of what each Marketplace SKU includes. AI Credit (token) values are indicative.</p>
+<div class="incl" id="included-DN_T_01"><h5>Dubber Notes: Standard (AI Notetaker for calls and meetings)<span>DN_T_01 &middot; $14.95 per user/month list</span></h5><table><tbody><tr><td>Call recording</td><td>Trusted and secure call recording, with an indicative 7 hours per user each month included in the plan. Recordings beyond 7 hours deduct AI credits at the recording rate of 1,111 per hour. For compliance-grade recording, see Dubber Unified Capture.</td></tr><tr><td>AI Notetaker</td><td>Call summaries including chapters, actions and complaints, sent to the people you choose, so they know what is important on the calls within the business. No bots. Nothing to add to your meetings. Dubber AI Notes transcribes every conversation and delivers the moments that matter to your email, so you can understand a long conversation in less than a minute.</td></tr><tr><td>Configurable triggers and alerts</td><td>Configure your AI Notetaker by role and by the outcomes you care about. With easily configurable triggers, notes and alerts go to the people who can act when something that matters is said:<ul style="margin:6px 0 0;padding-left:18px"><li>A sales opportunity, such as a large recurring revenue opportunity &rarr; the CRO or CEO</li><li>A missed disclosure, such as a financial advisor omitting a mandatory disclosure &rarr; the compliance officer</li><li>An urgent customer request &rarr; the sales manager</li><li>Inappropriate language &rarr; the HR manager</li></ul></td></tr><tr><td>Custom use-case configuration</td><td>Out of the box, including self-configurable Notes triggers, Sales Playbooks and Service Workflow.</td></tr><tr><td>Who receives Notes</td><td>The people you choose: the user whose conversation it was and/or account admins and team managers (managers only receive Notes for teams they manage). An account admin sets Notes up in the Dubber Portal (AI Configuration &rsaquo; Notifications), and they go live within about 15 minutes.</td></tr><tr><td>Transcription, speakers, chapters, context</td><td>A full transcript with speaker identification, split into chapters with account context applied. This is included in Basic Notes, the base layer every Note uses.</td></tr><tr><td>Advanced Voice AI</td><td>Flexibility to upgrade to advanced self-configurable Voice AI features when you need them, with room to add Sales Playbooks, Service Workflow and other Dubber AI capabilities as you see the value. Examples: BI tools and graphs, Sales Process and Close moments, Service and Support Workflows, HR Moments, AI Moments, Insight Agent. These use AI credits.</td></tr><tr><td>Monthly AI tokens</td><td>11,100 AI tokens per user each month, covering an indicative 7 hours of Standard Notes. Credits sit in a single shared balance for the account, so a team of 10 shares 111,000. The monthly allowance resets each billing period.</td></tr><tr><td>What the credits cover</td><td>Per hour of Analysed Audio: Basic Notes (summary, including transcription, speakers, chapters and account context) about 778; with actions and complaints (Full Notes) about 1,578; Full Notes + Comprehensive AI about 3,436. A typical 5-minute call uses about 65 AI credits for a summary or 132 with actions and complaints.</td></tr><tr><td>Dubber AI Portal</td><td>Centralised Storage and tagging capabilities, making recordings easy to organise, search and access securely.</td></tr><tr><td>The value of Notes</td><td><ol style="margin:6px 0 0;padding-left:20px"><li>Makes it easier to manage remote or large teams</li><li>Coach employees using real conversations</li><li>Captures whole of business conversations (including mobile &amp; phone systems)</li><li>Detect compliance risks and maintain an auditable record</li><li>Capture customer commitments</li><li>No need to invite a BOT to a meeting</li><li>Reduce meeting administration</li></ol></td></tr><tr><td>Capture</td><td>Captures whole of business conversations, including mobile and phone systems. Video is captured where enabled. Text (SMS) capture is a separate, additional product.</td></tr><tr><td>Retention</td><td>Recordings are kept for 7 years.</td></tr><tr><td>Legal hold and bulk export</td><td>Not included. Legal hold is available with Dubber Unified Capture.</td></tr><tr><td>Apps and access</td><td>Dubber mobile app for iOS and Android, plus the Dubber AI Portal on the web.</td></tr><tr><td>Security</td><td>Dubber is independently certified to ISO/IEC 27001 and ISO 22301. See the <a href="https://trust.dubber.net/" rel="noopener">Dubber Trust Centre</a>.</td></tr><tr><td>Usage visibility</td><td>Live AI credit balance, a monthly statement (opening balance, top-ups, usage by feature, closing balance) and email alerts. By default, alerts go out when 75%, 50% and 25% of AI credits remain, and again at 0%. At zero balance, AI processing pauses until more credits are added.</td></tr><tr><td>Fair use</td><td>The plan's 7 hours per user/month is its Fair Use allowance. Beyond that, AI credits are deducted at the recording rate, and a Token Pack covers the rest.</td></tr><tr><td>Support</td><td>Global 24&times;7 support.</td></tr></tbody></table></div><div class="incl" id="included-DUR_T_01"><h5>Dubber Unified Capture<span>DUR_T_01 &middot; $19.95 per user/month list</span></h5><table><tbody><tr><td>Compliance-grade call recording</td><td>Compliance-grade call recording trusted by some of the world's largest and most security-conscious organisations. Multi-channel capture with compliance features across voice and unified communications, bringing voice, video and text-based interactions into one secure platform.</td></tr><tr><td>AI features</td><td>Not included on its own. Add Dubber Notes: Compliance AI (DN_A_01) for the AI Notetaker and the broad range of Voice AI capabilities, fully configurable by the users: AI-powered summaries, actions and insights to help improve sales performance, reduce costs and maintain compliance.</td></tr><tr><td>Retention</td><td>7-year retention.</td></tr><tr><td>Control and visibility</td><td>Team management, SSO, MFA, audit reporting and legal hold, giving organisations the control, security and visibility they need to manage business conversations confidently and at scale.</td></tr><tr><td>Dubber AI Portal</td><td>Centralised Storage and tagging capabilities, making recordings easy to organise, search and access securely, with configurable permission-based access.</td></tr><tr><td>Security and compliance</td><td>Dubber is independently certified to ISO/IEC 27001 and ISO 22301. Unified Call Recording for Microsoft Teams holds Microsoft 365 Certification. Recordings use AES-256 encryption. Designed to help you meet GDPR, HIPAA, PCI DSS and MiFID II. Certificates and document requests: <a href="https://trust.dubber.net/" rel="noopener">Dubber Trust Centre</a>.</td></tr><tr><td>Channels and platforms</td><td>Captures media directly from platforms including Microsoft Teams, Webex and BroadSoft/BroadCloud; Dubber also supports Cisco, Zoom and mobile networks. Video is captured where enabled. Text (SMS) capture is a separate, additional product.</td></tr><tr><td>Fair use</td><td>10 hours of recording per user each month (the standard Fair Use allowance). Beyond that, additional charges apply or a higher plan is required. Excess recording is charged at 1,111 AI credits per hour.</td></tr><tr><td>Support</td><td>Global 24&times;7 support.</td></tr></tbody></table></div><div class="incl" id="included-DN_A_01"><h5>Dubber Notes: Compliance AI <span class="badge-addon">Add-on</span><span>DN_A_01 &middot; +$15.95 per user/month list &middot; bolt-on for DUR_T_01</span></h5><table><tbody><tr><td>Add-on, not a plan</td><td><b>Bolt-on for Dubber Unified Capture users.</b> Each user needs Dubber Unified Capture (DUR_T_01, $19.95 per user/month list); Compliance AI adds $15.95 per user/month on top, $35.90 together. It is not a standalone plan.</td></tr><tr><td>What it adds</td><td>Turn your recorded conversations into business intelligence. This add-on brings the AI Notetaker for calls and meetings to your Dubber Unified Capture plan. No bots. Nothing to add to your meetings.</td></tr><tr><td>AI Notetaker</td><td>Every call is summarised automatically, complete with actions and complaints. Users configure who receives the summaries, such as sales managers, support managers or the C-suite, so they get to the right people.</td></tr><tr><td>Configurable triggers and alerts</td><td>Configure your AI Notetaker by role and by the outcomes you care about. With easily configurable triggers, notes and alerts go to the people who can act when something that matters is said:<ul style="margin:6px 0 0;padding-left:18px"><li>A sales opportunity, such as a large recurring revenue opportunity &rarr; the CRO or CEO</li><li>A missed disclosure, such as a financial advisor omitting a mandatory disclosure &rarr; the compliance officer</li><li>An urgent customer request &rarr; the sales manager</li><li>Inappropriate language &rarr; the HR manager</li></ul></td></tr><tr><td>Custom use-case configuration</td><td>Out of the box, including self-configurable Notes triggers, Sales Playbooks and Service Workflow.</td></tr><tr><td>Advanced AI options</td><td>Easy to upgrade: turn the wide range of self-configurable advanced AI options on and off, including AI Moments (Sales Close 213, Sales Process 298, Complaints 160, Customer Satisfaction 724, Connections 76, Local Gov 27, Abuse 27, Signals 102 credits per hour), BI tools and graphs, HR Moments, Insight Agent and Trigger Analysis.</td></tr><tr><td>Transcription, speakers, chapters, context</td><td>Included in Basic Notes, the base layer every Note uses.</td></tr><tr><td>Monthly AI tokens</td><td>11,700 AI tokens per user each month, covering an indicative 7 hours of Compliance Notes (about 1,578 credits per hour). Start small and add more credits as you see the value.</td></tr><tr><td>Recording</td><td>Designed to sit on Dubber Unified Capture (DUR_T_01), not as a standalone recording plan. Recording, 7-year retention, legal hold and the security controls come from Unified Capture.</td></tr><tr><td>Security</td><td>See certificates and request documents in the <a href="https://trust.dubber.net/" rel="noopener">Dubber Trust Centre</a>.</td></tr><tr><td>Apps and access</td><td>Dubber mobile app for iOS and Android.</td></tr><tr><td>Usage visibility</td><td>Live balance, monthly statement and low-balance email alerts (by default at 75%, 50%, 25% and 0% remaining), the same as Dubber Notes: Standard.</td></tr></tbody></table></div><div class="incl" id="included-packs"><h5>Token Packs (AI Credit Packs)<span>SMB_A_01 &middot; BUS_A_01 &middot; BUSP_A_01 &middot; ENT_A_01 &middot; per pack</span></h5><table><tbody><tr><td>What they are</td><td>When you want more of the insight, you can add Dubber Notes, the AI Notetaker for calls and meetings.</td></tr><tr><td>Credits and list price</td><td>SMB 70,000 ($85) &middot; Business 195,000 ($225) &middot; Business Plus + 450,000 ($500) &middot; Enterprise 1,000,000 ($1,000). Larger packs cost less per credit.</td></tr><tr><td>What credits can be used for</td><td>Dubber Notes (a concise summary of calls including actions and complaints), BI (Business Intelligence) tools, graphs, Sales Playbooks, Processes and Close moments for understanding what gets results in sales and mapping sales team performance, Service and Support Workflows, HR Moments for keeping the business compliant, and much more. Notes is configurable by role and by the outcomes you care about.</td></tr><tr><td>Shared balance</td><td>Credits sit in a single shared balance for your whole business, with nothing to allocate user by user. They're used once the plan's included monthly allowance is used up.</td></tr><tr><td>Rollover</td><td>Unused credits roll over for as long as your agreement runs.</td></tr><tr><td>Which plans they apply to</td><td>Accounts with a Dubber Notes plan: Dubber Notes: Standard (DN_T_01), or Dubber Unified Capture with the Dubber Notes: Compliance AI add-on (DUR_T_01 + DN_A_01). Not available with Dubber Unified Capture on its own.</td></tr><tr><td>When credits arrive</td><td>Within minutes of Crexendo fulfilling the pack order.</td></tr><tr><td>Buying</td><td>Simple to buy, simple to use. Start small with the entry-level SMB pack and add more credits as you see the value. The current pack price and credit volume are shown in Crexendo Marketplace, and the low-balance email links straight to this listing.</td></tr></tbody></table><div class="hours" id="pack-hours"><h6>How far each pack goes (indicative hours)</h6><div class="tscroll"><table><thead><tr><th scope="col">Usage type</th><th scope="col">SMB<span>70,000 credits &middot; $85</span></th><th scope="col">Business<span>195,000 credits &middot; $225</span></th><th scope="col">Business Plus +<span>450,000 credits &middot; $500</span></th><th scope="col">Enterprise<span>1,000,000 credits &middot; $1,000</span></th></tr></thead><tbody><tr><th scope="row"><b>Notes</b><span>Summary with transcription, speakers, chapters and account context &middot; 778 credits/hr</span></th><td>~90 hrs</td><td>~250 hrs</td><td>~578 hrs</td><td>~1,285 hrs</td></tr><tr><th scope="row"><b>Full Notes</b><span>Notes plus actions and complaints &middot; 1,578 credits/hr</span></th><td>~44 hrs</td><td>~124 hrs</td><td>~285 hrs</td><td>~634 hrs</td></tr><tr><th scope="row"><b>Full Notes + Comprehensive AI</b><span>Dubber&rsquo;s entire AI suite &middot; 3,436 credits/hr</span></th><td>~20 hrs</td><td>~57 hrs</td><td>~131 hrs</td><td>~291 hrs</td></tr><tr><th scope="row"><b>Excess recording only</b><span>Recording beyond the plan&rsquo;s allowance, no AI &middot; 1,111 credits/hr</span></th><td>~63 hrs</td><td>~175 hrs</td><td>~405 hrs</td><td>~900 hrs</td></tr></tbody></table></div><p class="note">Hours are indicative, per hour of Analysed Audio, if the whole pack is used for that one usage type. Based on Dubber&rsquo;s published AI Credit usage rates. List prices.</p></div></div>
+<p style="font-size:14px;margin:14px 0 4px"><b>References</b></p>
+<ul class="srclist">
+<li><a href="../">Dubber AI Credits guide: How Dubber AI Credits Work with Dubber Notes</a></li>
+<li><a href="https://www.dubber.net/notes/" rel="noopener">Dubber AI Notes</a> and <a href="https://www.dubber.net/recording/" rel="noopener">Dubber call recording</a></li>
+<li><a href="https://support.dubber.net/hc/en-us/articles/12292371607951-How-we-capture-conversations" rel="noopener">Dubber Help Centre: How we capture conversations</a></li>
+<li><a href="https://support.dubber.net/hc/en-us/articles/17907975549583-Dubber-Notes-Create-and-Edit" rel="noopener">Dubber Help Centre: Dubber Notes, Create and Edit</a></li>
+<li><a href="https://trust.dubber.net/" rel="noopener">Dubber Trust Centre</a> (certificates and document requests)</li>
+</ul>
+</div>
+<div class="sec"><h4>Compare plans</h4>
+<div class="tscroll"><table>
+<thead><tr><th>Feature</th><th>Dubber Notes: Standard<br><code>DN_T_01</code></th><th>Dubber Unified Capture<br><code>DUR_T_01</code></th><th>Dubber Unified Capture <u>with Compliance AI add-on</u><br><code>DUR_T_01 + DN_A_01 (add-on)</code></th></tr></thead>
+<tbody>
+<tr><td><b>What you buy</b></td><td>Base plan</td><td>Base plan</td><td>Base plan (DUR_T_01) + Compliance AI bolt-on (DN_A_01)</td></tr>
+<tr><td>Call recording: capture, storage and replay</td><td class="y">YES (trusted and secure)</td><td class="y">YES (compliance-grade)</td><td class="y">YES (from Unified Capture)</td></tr>
+<tr><td>AI Notetaker: call summaries with chapters, actions and complaints, sent to people you choose</td><td class="y">YES</td><td>NO</td><td class="y">YES</td></tr>
+<tr><td>No bots. Nothing to add to your meetings</td><td class="y">YES</td><td class="y">YES</td><td class="y">YES</td></tr>
+<tr><td>Configurable triggers: notes and alerts to a CRO or CEO, compliance officer, sales manager or HR manager</td><td class="y">YES</td><td>NO</td><td class="y">YES</td></tr>
+<tr><td>Custom use-case configuration out of the box: Notes triggers, Sales Playbooks, Service Workflow</td><td class="y">YES</td><td>NO</td><td class="y">YES</td></tr>
+<tr><td>Advanced self-configurable Voice AI features (BI tools, graphs, Sales Process and Close moments, HR Moments and more)</td><td>Using AI credits</td><td>NO (needs the Compliance AI add-on)</td><td class="y">YES (using AI credits)</td></tr>
+<tr><td>Transcription, speakers, chapters and account context</td><td class="y">YES</td><td>NO</td><td class="y">YES</td></tr>
+<tr><td>Dubber AI Portal: centralised storage and tagging; organise, search and access securely</td><td class="y">YES</td><td class="y">YES</td><td class="y">YES</td></tr>
+<tr><td>Voice calls captured</td><td class="y">YES</td><td class="y">YES</td><td class="y">YES (from Unified Capture)</td></tr>
+<tr><td>Video capture</td><td>If enabled</td><td>If enabled</td><td>If enabled</td></tr>
+<tr><td>Text (SMS) capture</td><td>Separate product</td><td>Separate product</td><td>Separate product</td></tr>
+<tr><td>Retention</td><td class="y">7 years</td><td class="y">7 years</td><td class="y">7 years (from Unified Capture)</td></tr>
+<tr><td>Team management, SSO, MFA and audit reporting</td><td>&mdash;</td><td class="y">YES</td><td class="y">YES (from Unified Capture)</td></tr>
+<tr><td>Legal hold</td><td>NO</td><td class="y">YES</td><td class="y">YES (from Unified Capture)</td></tr>
+<tr><td>AES-256 encryption of recordings</td><td>&mdash;</td><td class="y">YES</td><td class="y">YES (from Unified Capture)</td></tr>
+<tr><td>Dubber independently certified to ISO/IEC 27001 and ISO 22301</td><td class="y">YES</td><td class="y">YES</td><td class="y">YES</td></tr>
+<tr><td>Designed to help you meet GDPR, HIPAA, PCI DSS and MiFID II</td><td>&mdash;</td><td class="y">YES</td><td class="y">YES (from Unified Capture)</td></tr>
+<tr><td>Microsoft 365 Certification (Unified Call Recording for Microsoft Teams)</td><td>&mdash;</td><td class="y">YES</td><td class="y">YES (from Unified Capture)</td></tr>
+<tr><td>Live AI credit balance, monthly statement, low-balance email alerts</td><td class="y">YES</td><td>NO</td><td class="y">YES</td></tr>
+<tr><td>Global 24&times;7 support</td><td class="y">YES</td><td class="y">YES</td><td class="y">YES</td></tr>
+<tr><td>Dubber mobile app (iOS and Android)</td><td class="y">YES</td><td>&mdash;</td><td class="y">YES</td></tr>
+<tr><td>Bulk export</td><td>NO</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>AI tokens included per user each month (single shared balance)</td><td>11,100</td><td>None</td><td>11,700</td></tr>
+<tr><td>Indicative hours of Notes per user each month</td><td>7</td><td>&mdash;</td><td>7</td></tr>
+<tr><td>Recording allowance under the Fair Use Policy (1)</td><td>7 hours/user/month</td><td>10 hours/user/month</td><td>10 hours/user/month</td></tr>
+<tr><td>Token Pack top-ups</td><td class="y">YES</td><td>NO (needs the Compliance AI add-on)</td><td class="y">YES</td></tr>
+<tr><td><b>MSRP (list)</b></td><td><b>$14.95/user/month</b></td><td><b>$19.95/user/month</b></td><td><b>$35.90/user/month</b> ($19.95 Unified Capture + $15.95 Compliance AI add-on)</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">&mdash; means the feature isn&rsquo;t listed in that SKU&rsquo;s description. Dubber Notes: Compliance AI is a bolt-on, so it only appears combined with Dubber Unified Capture, never as a plan of its own. Feature rows follow the official product descriptions in the Overview. Actions and complaints use more AI credits per hour than a basic summary (see the usage reference in section 4).</p>
+</div>
+
+<div class="sec"><h4>Use Cases</h4><div class="cards">
+<div class="card"><h5>Never take call notes again</h5><p>Every call gets a clear AI Note with a summary, chapters and who said what. Your team stays focused on the customer, and anyone can catch up on a conversation in seconds on the web or in the app.</p></div>
+<div class="card"><h5>Make sure follow-ups happen</h5><p>Dubber Notes summaries include the actions agreed on each call and any complaints the customer raised, so sales and service teams can act on them straight away.</p></div>
+<div class="card"><h5>Get what matters to the people who can act</h5><p>Configure your AI Notetaker by role and by the outcomes you care about. When a sales opportunity, a missed disclosure, an urgent customer request or inappropriate language comes up, notes and alerts go to a CRO or CEO, a compliance officer, a sales manager or an HR manager. Sales Playbooks and Service Workflow come out of the box.</p></div>
+<div class="card"><h5>Stay compliant on every channel</h5><p>Unified Capture records voice and unified communications to a compliance grade, and Compliance AI adds Notes with Actions and Complaints on top of every recording.</p></div>
+<div class="card"><h5>Win more deals and ask your conversations anything</h5><p>AI Moments such as Sales Close, Sales Process and Customer Satisfaction show how deals and customers are tracking. Insight Agent lets you ask questions in plain language and get insights across your calls.</p></div>
+</div></div>
+
+<div class="sec" id="pack-use-cases"><h4>Token Packs (AI Credit Packs): use cases</h4>
+<p>Every Dubber Notes and Dubber Notes: Compliance AI user comes with a monthly allowance of AI Credits: 11,100 or 11,700, covering an indicative 7 hours of Notes. An AI Credit Pack gives the account extra AI Credits to draw on once the included allowance for the month is used up. These are the situations where customers buy one.</p>
+<div class="cards">
+<div class="card"><h5>Teams that spend more time on calls</h5><p>If the account averages more than 7 hours of Analysed Audio per user each month, a pack covers the difference. On Dubber Notes, recordings beyond 7 hours deduct AI Credits at the recording rate of 1,111 per hour.</p><p class="note">Example: 20 users averaging 8 hours each need about 15,560 extra AI Credits a month. One SMB pack covers about 4 months, and one Business pack covers the full year.</p></div>
+<div class="card"><h5>Moving busy teams to Full Notes</h5><p>Full Notes adds Actions and Complaints, which roughly doubles the AI Credits used per hour (about 1,578 compared with 778 for Notes). Sales and service teams that follow up on every call often go past the allowance.</p></div>
+<div class="card"><h5>Adding AI Moments and Comprehensive AI</h5><p>Moments such as Sales Close, Sales Process and Customer Satisfaction use between 27 and 724 AI Credits per hour each. On Notes there's usually room for one or two. For Comprehensive AI, plan on a pack.</p><p class="note">Example: 10 users on Full Notes + Comprehensive AI use about 240,520 AI Credits a month, against 111,000 included. Adding a Business pack roughly every 6 weeks keeps them covered.</p></div>
+<div class="card"><h5>Insight Agent and custom triggers</h5><p>These are consumption based, so usage changes from month to month. A pack gives the account a comfortable buffer.</p></div>
+<div class="card"><h5>Busy seasons and peaks</h5><p>Included AI Credits don't carry over from a quiet month to a busy one, but pack credits do, so one pack can see an account through several peaks.</p></div>
+<div class="card"><h5>Large compliance teams</h5><p>Example: 100 users on Dubber Notes: Compliance AI share 1,170,000 AI Credits a month. With Full Notes for everyone, plus Sales Close and Customer Satisfaction for a 30-person contact team, the account runs about 131,370 over. One Enterprise pack covers that for more than 7 months.</p></div>
+</div>
+<div class="two" style="margin-top:20px">
+<div><h5 style="font-size:16px;margin:0 0 8px">How pack credits are used</h5><ul style="font-size:14px;padding-left:18px;margin:0">
+<li>Packs are available on accounts with a Dubber Notes plan: Dubber Notes: Standard, or Dubber Unified Capture with the Compliance AI add-on.</li>
+<li>The plan's included allowance is used first. Pack credits are drawn on once it's used up.</li>
+<li>Credits sit in a single shared balance for the whole business, with nothing to allocate user by user.</li>
+<li>They work across all the AI and conversation intelligence features the customer has switched on, including Notes, Actions and Complaints, Moments, Insight Agent and triggers, until the pack is used up.</li>
+<li>Unused credits roll over for as long as the agreement runs.</li>
+<li>Usage shows in the live balance and in the monthly statement, which lists the opening balance, top-ups, usage by feature and closing balance.</li>
+</ul></div>
+<div><h5 style="font-size:16px;margin:0 0 8px">Choosing a pack</h5>
+<table style="font-size:13px"><thead><tr><th>If the account&hellip;</th><th>Suggest</th></tr></thead><tbody>
+<tr><td>goes over only now and then</td><td>SMB (70,000)</td></tr>
+<tr><td>goes over steadily, or wants 6 to 12 months of cover</td><td>Business (195,000)</td></tr>
+<tr><td>runs well past the allowance every month</td><td>Business Plus + (450,000)</td></tr>
+<tr><td>is a large team with steady extra usage</td><td>Enterprise (1,000,000)</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:6px">Larger packs cost less per credit. Start small with the entry-level SMB pack and add more as you see the value.</p></div>
+</div>
+<div class="callout" style="margin-top:18px"><strong>How customers find out they need a pack.</strong> Customers don't need to watch their balance. The Dubber Notification Centre emails the people they've chosen by default when 75%, 50% and 25% of their AI Credits remain and again at 0%, or at custom levels they pick. At zero balance, AI processing pauses until more credits are added. The email links straight to this listing to buy a pack, and the credits go into the pooled balance once Crexendo fulfils the order. See <a href="#topup">section 6</a> for the full flow and <a href="#email">section 7</a> for the emails.</div>
+</div>
+
+<div class="sec"><h4>Resources</h4><div class="res">
+<div><b>Product URL</b><a href="https://www.dubber.net/" rel="noopener">https://www.dubber.net/</a></div>
+<div><b>Dubber Trust Centre</b><a href="https://trust.dubber.net/" rel="noopener">https://trust.dubber.net/</a> (certificates and document requests)</div>
+<div><b>Dubber AI Credits guide</b><a href="../">How Dubber AI Credits Work with Dubber Notes</a></div>
+<div><b>Installation guide</b><a href="https://support.dubber.net/" rel="noopener">Dubber Help Centre (support.dubber.net)</a></div><div><b>User guide</b><a href="https://support.dubber.net/" rel="noopener">Dubber Help Centre (support.dubber.net)</a></div><div><b>API documentation</b><span class="note">Link to follow</span></div>
+<div><b>Support page</b><a href="https://support.dubber.net/" rel="noopener">Dubber Help Centre (support.dubber.net)</a></div><div><b>Legal documentation</b><span class="note">Link to follow</span></div>
+<div><b>Phone number</b><span class="tbd">[TBD: support line for Crexendo customers]</span></div><div><b>Point of contact email address</b><span class="tbd">[TBD: support email for Crexendo customers]</span></div>
+<div><b>End User License Agreement (EULA)</b><span class="note">Link to follow</span></div>
+</div></div>
+
+<div class="sec"><p class="legal"><b>Disclaimers.</b> All quoted AI Credit (token) values are indicative only, based on estimates at the date of publication, and subject to change. AI Credit allowances and usage are pooled on an end account basis. (1) Fair Use Policy means the defined number of hours specified in each pricing plan or, where a product doesn't specify one, an allowance of ten (10) hours per user per month. Beyond that, additional charges apply or a higher plan is required. (2) Dubber Notes and Dubber Notes: Compliance AI contain a limited AI Credit allowance that can be used up. Unused allowance expires at the end of each billing period. Where recordings exceed 7 hours, AI Credits are deducted at the recording rate. (3) Token Packs (AI Credit Packs) can be used across all enabled AI and conversation intelligence features the customer selects, until the allocation is used up. Pack credits sit in a single shared balance for the whole account, and unused pack credits roll over for as long as the customer&rsquo;s agreement runs. List prices are in US dollars. <span class="tbd">[TBD: Crexendo-specific terms, cancellation and refund wording]</span></p></div>
+</div></div></section>
+
+<section class="block" id="skus"><div class="wrap">
+<h2><span class="num">4</span>SKU and price table</h2>
+<p class="lede">These are the active Dubber SKUs with part numbers, names, descriptions, units, list prices and the AI Credits (tokens) included. Each row maps to one Marketplace product plan or add-on. Crexendo's own catalog IDs are still to be assigned.</p>
+<h3>Subscription SKUs</h3>
+<div class="tscroll"><table style="min-width:1000px">
+<thead><tr><th>Group</th><th>Part number</th><th>Product name</th><th>Description</th><th>Unit / term</th><th>List price (USD)</th><th>AI Credits (tokens) included</th><th>Crexendo catalog ID</th></tr></thead>
+<tbody><tr><td>Business recording</td><td><code>DN_T_01</code></td><td><b>Dubber Notes: Standard</b></td><td>Recording + AI. 11,100 tokens monthly covering an indicative 7 hours of Standard Notes: non-compliant recording, Notes, transcription, speakers, chapters and account context, incl. app.</td><td>Per user / month</td><td>$14.95</td><td>11,100 per user/month (2)</td><td><span class="tbd">[TBD: Crexendo catalog ID]</span></td></tr><tr><td>Compliance recording</td><td><code>DUR_T_01</code></td><td><b>Dubber Unified Capture</b></td><td>Multi-channel, compliance-grade capture and compliance features across voice and unified communications.</td><td>Per user / month</td><td>$19.95</td><td>&mdash;</td><td><span class="tbd">[TBD: Crexendo catalog ID]</span></td></tr><tr><td>Add-on to Dubber Unified Capture (requires DUR_T_01)</td><td><code>DN_A_01</code></td><td><b>Dubber Notes: Compliance AI</b></td><td>AI add-on to Dubber Unified Capture. 11,700 tokens monthly covering an indicative 7 hours of Compliance Notes, incl. Actions, Complaints, app and all Dubber AI features. Recording not included.</td><td>Per user / month, add-on</td><td>$15.95</td><td>11,700 per user/month (2)</td><td><span class="tbd">[TBD: Crexendo catalog ID]</span></td></tr></tbody></table></div>
+<p class="note" style="margin-top:8px">Pricing is per user per month. The Fair Use Policy (1) applies to all SKUs. DN_A_01 is an add-on (bolt-on) to DUR_T_01, not a standalone plan. Footnote numbers match the disclaimers in section 3.</p>
+
+<h3>Add-ons: Token Packs (AI Credit Packs) (3)</h3>
+<div class="tscroll"><table style="min-width:1000px">
+<thead><tr><th>Part number</th><th>Pack</th><th>AI Credits (tokens)</th><th>Unit</th><th>List price (USD)</th><th>Per 1,000 credits*</th><th>Hours of Notes</th><th>Hours of Full Notes</th><th>Hours of Full Notes + Comprehensive AI</th><th>Crexendo catalog ID</th></tr></thead>
+<tbody><tr><td><code>SMB_A_01</code></td><td><b>SMB</b></td><td>70,000</td><td>Per pack</td><td>$85.00</td><td>$1.21</td><td>About 90</td><td>About 44</td><td>About 20</td><td><span class="tbd">[TBD: Crexendo catalog ID]</span></td></tr><tr><td><code>BUS_A_01</code></td><td><b>Business</b></td><td>195,000</td><td>Per pack</td><td>$225.00</td><td>$1.15</td><td>About 250</td><td>About 124</td><td>About 57</td><td><span class="tbd">[TBD: Crexendo catalog ID]</span></td></tr><tr><td><code>BUSP_A_01</code></td><td><b>Business Plus +</b></td><td>450,000</td><td>Per pack</td><td>$500.00</td><td>$1.11</td><td>About 578</td><td>About 285</td><td>About 131</td><td><span class="tbd">[TBD: Crexendo catalog ID]</span></td></tr><tr><td><code>ENT_A_01</code></td><td><b>Enterprise</b></td><td>1,000,000</td><td>Per pack</td><td>$1,000.00</td><td>$1.00</td><td>About 1,285</td><td>About 634</td><td>About 291</td><td><span class="tbd">[TBD: Crexendo catalog ID]</span></td></tr></tbody></table></div>
+<p class="note" style="margin-top:8px">*List price divided by pack size. Hours are based on Dubber's published usage rates; see <a href="#pack-hours">How far each pack goes</a> for the full matrix, including excess recording. Credits sit in a single shared balance for the whole business, unused credits roll over for as long as the agreement runs, and they work across every enabled AI and conversation intelligence feature.</p>
+
+
+<h3>AI Credit usage reference (per hour of Analysed Audio)</h3>
+<div class="tscroll" style="max-width:860px"><table style="min-width:0">
+<thead><tr><th>Item</th><th>What it covers</th><th>Estimated AI Credits per hour</th></tr></thead><tbody>
+<tr><td>Basic Notes</td><td>Transcription, speakers, chapters and account context, plus a summary of the conversation. The base every Note and Moment builds on.</td><td>778</td></tr>
+<tr><td>Add Actions</td><td>Tasks and to-dos from the conversation</td><td>640</td></tr>
+<tr><td>Add Complaints</td><td>Issues the customer raised</td><td>160</td></tr>
+<tr><td>AI Moments</td><td>Sales Close 213 &middot; Sales Process 298 &middot; Complaints 160 &middot; Customer Satisfaction 724 &middot; Connections 76 &middot; Local Gov 27 &middot; Abuse 27 &middot; Signals 102</td><td>As listed</td></tr>
+<tr><td>Insight Agent</td><td>Natural-language questions that return insights</td><td>Consumption based (6)</td></tr>
+<tr><td>Excess call recording</td><td>When the recording allowance or Fair Use Policy is exceeded</td><td>1,111 (consumption based)</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">Full Notes (also called Complete Notes) is Basic Notes plus Actions and Complaints, about 1,578 AI Credits per hour. AI Moments are added on top of Basic Notes. (6) Consumption based means usage too variable to estimate in advance, so it's charged on live AI Credit consumption. All values are indicative.</p>
+</div></section>
+
+<section class="block" id="catalog"><div class="wrap">
+<h2><span class="num">5</span>Catalog field sheet</h2>
+<p class="lede">These are the Marketplace catalog fields with the Dubber value for each, so the Marketplace team can load the catalog record directly.</p>
+<h3>Product group</h3>
+<div class="tscroll"><table>
+<thead><tr><th>Field</th><th>Dubber value</th></tr></thead><tbody>
+<tr><td><code>productOfferingGroupName</code></td><td>Dubber</td></tr>
+<tr><td><code>name</code> (gridwall tile)</td><td>Dubber</td></tr>
+<tr><td><code>description</code> (gridwall tile)</td><td>Secure call recording plus the AI Notetaker for calls and meetings, with compliance-grade capture. No bots.</td></tr>
+<tr><td><code>description</code> (product page tagline)</td><td>Secure call recording plus the AI Notetaker for calls and meetings, with compliance-grade capture. No bots.</td></tr>
+<tr><td><code>longDescription</code></td><td>Dubber captures your business calls and turns them into clear AI Notes, actions and insights. Plans range from Dubber Notes: Standard, the AI Notetaker for calls and meetings, to compliance-grade capture with Dubber Unified Capture and Dubber Notes: Compliance AI. Notes plans include monthly AI tokens in a single shared balance, and Token Packs add more credits that roll over for as long as the agreement runs.</td></tr>
+<tr><td><code>seoUrlName</code></td><td><span class="tbd">[TBD: slug, e.g. dubber]</span></td></tr>
+<tr><td><code>category</code></td><td>Communication and Collaboration; Productivity and Collaboration <span class="tbd">[TBD: Crexendo to confirm]</span></td></tr>
+<tr><td><code>solutionType</code></td><td>Professional Services; Business Security; Healthcare Operations; Finance Operations <span class="tbd">[TBD: Crexendo to confirm]</span></td></tr>
+<tr><td><code>priceDetail1</code> / <code>priceDetail2</code></td><td>Starting at $14.95/user/mo / Plus Applicable Taxes and Fees</td></tr>
+<tr><td><code>promoBanner</code></td><td><span class="tbd">[TBD: promo, or none]</span></td></tr>
+<tr><td>Logo image (desktop and mobile)</td><td>Dubber logo (<code>dubber-ai-logo.png</code>, 280&times;104 here). <span class="tbd">[TBD: final logo asset spec]</span></td></tr>
+<tr><td><code>tncUrl</code></td><td>Dubber terms of service (link to follow)</td></tr>
+<tr><td><code>sellingModel</code> / <code>categoryName</code></td><td>Resale / Software</td></tr>
+</tbody></table></div>
+<h3>Per plan (<code>productPlans</code> records)</h3>
+<div class="tscroll"><table style="min-width:1000px">
+<thead><tr><th>Field</th><th>Dubber Notes: Standard</th><th>Dubber Unified Capture</th><th>Dubber Notes: Compliance AI</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Dubber Notes: Standard</td><td>Dubber Unified Capture</td><td>Dubber Notes: Compliance AI</td></tr>
+<tr><td><code>productSku</code></td><td><code>DN_T_01</code></td><td><code>DUR_T_01</code></td><td><code>DN_A_01</code></td></tr>
+<tr><td><code>longDescription</code></td><td>Official product description: see section 3, Overview (<a href="#desc-DN_T_01">Dubber Notes: Standard (AI Notetaker for calls and meetings)</a>)</td><td>Official product description: see section 3, Overview (<a href="#desc-DUR_T_01">Dubber Unified Capture</a>)</td><td>Official product description: see section 3, Overview (<a href="#desc-DN_A_01">Dubber Notes: Compliance AI</a>)</td></tr>
+<tr><td><code>shortDescription</code></td><td>Not your average AI Notetaker. Secure call recording plus AI Notes with chapters, actions and complaints. No bots.</td><td>Compliance-grade call recording with 7-year retention, SSO, MFA, audit reporting and legal hold. AI via the add-on.</td><td>Not your average AI Notetaker. Adds AI Notes with actions and complaints to Unified Capture. No bots, nothing to add.</td></tr>
+<tr><td><code>offerType</code></td><td>Base plan</td><td>Base plan</td><td>Add-on (bolt-on). Requires DUR_T_01 on the same user</td></tr>
+<tr><td><code>pricePlanDisplayName</code></td><td><span class="tbd">[TBD: e.g. Monthly, No Commitment]</span></td><td><span class="tbd">[TBD: e.g. Monthly, No Commitment]</span></td><td><span class="tbd">[TBD: e.g. Monthly, No Commitment]</span></td></tr>
+<tr><td><code>priceType / price</code></td><td>MONTHLY / 14.95 per user (list)</td><td>MONTHLY / 19.95 per user (list)</td><td>MONTHLY / 15.95 per user (list), add-on on top of DUR_T_01</td></tr>
+<tr><td><code>Trial option</code></td><td><span class="tbd">[TBD: trial offered?]</span></td><td><span class="tbd">[TBD: trial offered?]</span></td><td><span class="tbd">[TBD: trial offered?]</span></td></tr>
+<tr><td><code>minLimit / maxLimit</code></td><td><span class="tbd">[TBD: limits]</span></td><td><span class="tbd">[TBD: limits]</span></td><td><span class="tbd">[TBD: limits]</span></td></tr>
+<tr><td><code>addOns</code></td><td>Token Packs SMB_A_01, BUS_A_01, BUSP_A_01, ENT_A_01</td><td>Dubber Notes: Compliance AI (DN_A_01)</td><td>Token Packs SMB_A_01, BUS_A_01, BUSP_A_01, ENT_A_01</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="block" id="topup"><div class="wrap">
+<h2><span class="num">6</span>AI Credit Pack top-up notification flow</h2>
+<p class="lede">When an account's AI Credit balance runs low or is used up, the Dubber Notification Centre emails the people the customer has chosen. The email links to the Dubber listing on Crexendo Marketplace, where they buy an AI Credit Pack. Crexendo fulfils the order and Dubber adds the credits to the account's pooled balance.</p>
+<svg class="flow-svg" viewBox="0 0 1160 560" role="img" aria-labelledby="flowTitle flowDesc" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<title id="flowTitle">AI Credit Pack top-up flow</title>
+<desc id="flowDesc">Dubber meters AI Credit usage. The Notification Centre checks the alert thresholds and emails the chosen recipients, who buy a pack on Crexendo Marketplace. Crexendo fulfils the order, Dubber adds the credits to the pooled balance, and both send confirmations.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b1d1f"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f80c0"/></marker>
+</defs>
+<rect x="0" y="0" width="1160" height="180" fill="#f3f6fa"/><rect x="0" y="180" width="1160" height="190" fill="#ffffff"/><rect x="0" y="370" width="1160" height="190" fill="#fbf3f3"/>
+<line x1="0" y1="180" x2="1160" y2="180" stroke="#d8dada"/><line x1="0" y1="370" x2="1160" y2="370" stroke="#d8dada"/>
+<g font-size="12" font-weight="700" fill="#5b5f63" letter-spacing="1"><text x="16" y="174">DUBBER PLATFORM</text><text x="16" y="364">CUSTOMER (CHOSEN RECIPIENTS)</text><text x="16" y="552">CREXENDO MARKETPLACE</text></g>
+<g font-size="13">
+<rect x="20" y="44" width="190" height="112" rx="10" fill="#001d3d"/>
+<text x="34" y="68" fill="#fff" font-weight="700">1 · Meter usage</text><text x="34" y="90" fill="#cfe0f2">AI Credits used per hour</text><text x="34" y="107" fill="#cfe0f2">of Analysed Audio.</text><text x="34" y="124" fill="#cfe0f2">Pooled balance =</text><text x="34" y="141" fill="#cfe0f2">allowance + pack credits</text>
+<rect x="240" y="44" width="210" height="112" rx="10" fill="#001d3d"/>
+<text x="254" y="68" fill="#fff" font-weight="700">2 · Check thresholds</text><text x="254" y="90" fill="#cfe0f2">Notification Centre rules:</text><text x="254" y="107" fill="#cfe0f2">• default: 75, 50, 25% left</text><text x="254" y="124" fill="#cfe0f2">• 0%: credits used up</text><text x="254" y="141" fill="#cfe0f2">• or custom levels</text>
+<rect x="480" y="44" width="200" height="112" rx="10" fill="#25994b"/>
+<text x="494" y="68" fill="#fff" font-weight="700">3 · Send alert email</text><text x="494" y="90" fill="#eafff0">To every recipient set</text><text x="494" y="107" fill="#eafff0">in the alert. Button links</text><text x="494" y="124" fill="#eafff0">to the Dubber listing on</text><text x="494" y="141" fill="#eafff0">Marketplace (packs)</text>
+<rect x="770" y="44" width="180" height="112" rx="10" fill="#001d3d"/>
+<text x="784" y="68" fill="#fff" font-weight="700">8 · Add credits</text><text x="784" y="90" fill="#cfe0f2">Pack credits added to</text><text x="784" y="107" fill="#cfe0f2">the pooled balance.</text><text x="784" y="124" fill="#cfe0f2">Within minutes.</text><text x="784" y="141" fill="#cfe0f2">Alert resets</text>
+<rect x="970" y="44" width="170" height="112" rx="10" fill="#25994b"/>
+<text x="984" y="68" fill="#fff" font-weight="700">9 · Confirm</text><text x="984" y="90" fill="#eafff0">Dubber "credits added"</text><text x="984" y="107" fill="#eafff0">email. New balance in</text><text x="984" y="124" fill="#eafff0">live balance and</text><text x="984" y="141" fill="#eafff0">monthly statement</text>
+</g>
+<g font-size="13" fill="#1b1d1f">
+<rect x="240" y="212" width="210" height="120" rx="10" fill="#fff" stroke="#1b1d1f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="254" y="236" font-weight="700">Set up once (Dubber app)</text><text x="254" y="258" fill="#5b5f63">Admin creates alerts and</text><text x="254" y="275" fill="#5b5f63">chooses thresholds and</text><text x="254" y="292" fill="#5b5f63">recipients. More than one</text><text x="254" y="309" fill="#5b5f63">person is allowed</text>
+<rect x="480" y="212" width="200" height="120" rx="10" fill="#fff" stroke="#1b1d1f" stroke-width="1.5"/>
+<text x="494" y="236" font-weight="700">4 · Open email, click</text><text x="494" y="253" font-weight="700">"Buy an AI Credit Pack"</text><text x="494" y="275" fill="#5b5f63">Sees balance, usage and</text><text x="494" y="292" fill="#5b5f63">a suggested pack size</text><text x="494" y="314" fill="#5b5f63">(admin or billing contact)</text>
+<rect x="970" y="212" width="170" height="120" rx="10" fill="#fff" stroke="#1b1d1f" stroke-width="1.5"/>
+<text x="984" y="236" font-weight="700">10 · Keep working</text><text x="984" y="258" fill="#5b5f63">Notes, Moments and</text><text x="984" y="275" fill="#5b5f63">Insight Agent carry on</text><text x="984" y="292" fill="#5b5f63">using the topped-up</text><text x="984" y="309" fill="#5b5f63">balance</text>
+</g>
+<g font-size="13">
+<rect x="380" y="400" width="190" height="124" rx="10" fill="#000"/>
+<text x="394" y="424" fill="#fff" font-weight="700">5 · Sign in to Crexendo</text><text x="394" y="446" fill="#ddd">Lands on the Dubber</text><text x="394" y="463" fill="#ddd">product page with AI</text><text x="394" y="480" fill="#ddd">Credit Packs shown.</text><text x="394" y="497" fill="#ddd">Business account login</text>
+<rect x="590" y="400" width="170" height="124" rx="10" fill="#000"/>
+<text x="604" y="424" fill="#fff" font-weight="700">6 · Choose a pack</text><text x="604" y="446" fill="#ddd">SMB_A_01 · BUS_A_01</text><text x="604" y="463" fill="#ddd">BUSP_A_01 · ENT_A_01</text><text x="604" y="480" fill="#ddd">Add to cart,</text><text x="604" y="497" fill="#ddd">check out</text>
+<rect x="780" y="400" width="190" height="124" rx="10" fill="#2f80c0"/>
+<text x="794" y="424" fill="#fff" font-weight="700">7 · Order fulfilled</text><text x="794" y="446" fill="#dcecf8">Charge on Crexendo invoice.</text><text x="794" y="463" fill="#dcecf8">Order sent to Dubber</text><text x="794" y="480" fill="#dcecf8">to provision [TBD:</text><text x="794" y="497" fill="#dcecf8">integration method]</text>
+<rect x="990" y="400" width="150" height="124" rx="10" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="1004" y="424" font-weight="700" fill="#1b1d1f">Order confirmation</text><text x="1004" y="446" fill="#5b5f63">Crexendo order email</text><text x="1004" y="463" fill="#5b5f63">[TBD: Crexendo</text><text x="1004" y="480" fill="#5b5f63">template]</text>
+</g>
+<g fill="none" stroke="#1b1d1f" stroke-width="1.6">
+<path d="M210 100 H236" marker-end="url(#ar)"/><path d="M450 100 H476" marker-end="url(#ar)"/>
+<path d="M345 212 V160" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<path d="M580 156 V208" marker-end="url(#ar)"/>
+<path d="M530 332 V370 H475 V396" marker-end="url(#ar)"/>
+<path d="M570 462 H586" marker-end="url(#ar)"/><path d="M760 462 H776" marker-end="url(#ar)"/><path d="M970 462 H986" marker-end="url(#ar)"/>
+<path d="M950 100 H966" marker-end="url(#ar)"/><path d="M1055 156 V208" marker-end="url(#ar)"/>
+</g>
+<path d="M860 400 V160" fill="none" stroke="#2f80c0" stroke-width="2" marker-end="url(#arr)"/>
+<text x="868" y="290" font-size="12" fill="#1d5f93" font-weight="700">provisioning</text>
+<path d="M115 44 V28 H1055 V40" fill="none" stroke="#8a8e92" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="585" y="20" font-size="11" fill="#5b5f63" text-anchor="middle">usage continues, and the next alert fires when a threshold is crossed again</text>
+</svg>
+<div class="two" style="margin-top:28px">
+<div><h3 style="margin-top:0">Step by step</h3>
+<ol class="steps">
+<li><b>Set up the alert (once).</b> In the Dubber app, an account admin creates an AI Credits email alert, choosing the trigger and the recipients. Alerts can go to more than one person, for example the admin and the billing contact on the Crexendo account.</li>
+<li><b>Dubber meters usage.</b> AI Credits are used as Dubber analyses audio, depending on the features switched on. The balance is pooled across the account and is made up of the plan allowance plus any pack credits.</li>
+<li><b>Notification Centre checks the thresholds.</b> By default, alerts fire when 75%, 50% and 25% of the AI Credits remain, and again at 0%. Customers can also set alerts for a number of credits used or a balance level of their choice. At zero balance, AI processing pauses until more credits are added.</li>
+<li><b>The email goes out.</b> Each recipient gets the low-balance email (mock in section 7). It shows the current balance, recent usage and a suggested pack, with a button to the Dubber listing on Crexendo Marketplace.</li>
+<li><b>They buy on Crexendo Marketplace.</b> The recipient signs in with their Crexendo Marketplace account <span class="tbd">[TBD: Crexendo account permissions needed to buy]</span>. They choose a pack (SMB_A_01, BUS_A_01, BUSP_A_01 or ENT_A_01), add it to the cart and check out. The charge goes on the Crexendo invoice.</li>
+<li><b>Crexendo fulfils the order.</b> Marketplace passes the order to Dubber with the pack part number and the customer's Dubber account reference <span class="tbd">[TBD: integration method and account matching key]</span>.</li>
+<li><b>Dubber adds the credits.</b> The pack's AI Credits go into the pooled balance within minutes of Crexendo fulfilling the order, and any paused AI processing resumes. Unused credits roll over for as long as the agreement runs, and they work across every enabled AI and conversation intelligence feature. The low-balance alert resets.</li>
+<li><b>Confirmation.</b> Crexendo sends its standard order confirmation. Dubber sends a "credits added" email to the same recipients with the new balance. The top-up also shows in the live balance and in the next monthly statement, which lists the opening balance, top-ups, usage by feature and closing balance.</li>
+</ol></div>
+<div><h3 style="margin-top:0">Rules and data</h3>
+<div class="tscroll"><table style="min-width:0"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Default alerts</td><td>75%, 50% and 25% of AI Credits remaining, plus a &ldquo;credits used up&rdquo; alert at 0%</td></tr>
+<tr><td>Custom alerts</td><td>A set number of AI Credits used, or the balance falls below a chosen level</td></tr>
+<tr><td>At zero balance</td><td>AI processing pauses until more credits are added</td></tr>
+<tr><td>Time to credit</td><td>Within minutes of Crexendo fulfilling the pack order</td></tr>
+<tr><td>Recipients</td><td>Everyone named in the alert, and there can be more than one. Suggested: the account admin plus the Crexendo billing or purchasing contact.</td></tr>
+<tr><td>Sender</td><td>Dubber Notification Centre</td></tr>
+<tr><td>Frequency</td><td>Once each time a threshold is crossed</td></tr>
+<tr><td>Button link</td><td>The Dubber listing on Crexendo Marketplace, opened at AI Credit Packs: <code>https://[TBD: Crexendo Marketplace URL]/<span class="tbd">[TBD: slug]</span></code> <span class="tbd">[TBD: deep link or tracking parameters]</span></td></tr>
+<tr><td>Suggested pack</td><td>Based on the account's recent average overage and the pack sizes in section 4. Smaller packs suit occasional overage, and larger packs suit steady extra use.</td></tr>
+<tr><td>Packs on offer</td><td>SMB_A_01 70,000 &middot; BUS_A_01 195,000 &middot; BUSP_A_01 450,000 &middot; ENT_A_01 1,000,000 AI Credits</td></tr>
+<tr><td>Allowance reset</td><td>The plan allowance renews each billing period and unused allowance expires. Pack credits roll over.</td></tr>
+</tbody></table></div></div>
+</div></div></section>
+<section class="block" id="email"><div class="wrap">
+<h2><span class="num">7</span>Email mocks</h2>
+<p class="lede">These are the low-balance alert (sent by default at 75%, 50% and 25% remaining), the &ldquo;credits used up&rdquo; alert at 0%, and the confirmation sent once the pack has been added. Values in {{braces}} are filled in when the email is sent.</p>
+<div class="two">
+<div class="mail" aria-label="Low balance email mock">
+<div class="chrome"><div><b>From</b>Dubber Notification Centre</div><div><b>To</b>{{alert_recipients}}</div><div><b>Subject</b>Your Dubber AI Credits are running low: {{balance}} left</div></div>
+<div class="m-head"><img src="../dubber-ai-logo.png" alt="Dubber"><span>AI Credits alert</span></div>
+<div class="m-body">
+<h5>Top up your AI Credits to keep your Notes coming</h5>
+<p>Hi {{first_name}},</p>
+<p>Your account <b>{{account_name}}</b> has <b>{{balance}} AI Credits</b> left, which is {{threshold}} of your AI Credits remaining.</p>
+<div class="meter" aria-hidden="true"><i></i></div>
+<p class="note" style="margin:0 0 6px">{{balance}} of {{period_total}} AI Credits left this billing period</p>
+<table class="kv"><tr><td>Used in the last 30 days</td><td>{{usage_30d}}</td></tr><tr><td>Plan allowance renews</td><td>{{renewal_date}}</td></tr><tr><td>Suggested pack</td><td>{{suggested_pack}}</td></tr></table>
+<a class="cta" href="#placeholders">Buy an AI Credit Pack on Crexendo</a>
+<p class="note">Packs range from 70,000 to 1,000,000 AI Credits. Credits sit in a single shared balance for your whole business, and unused credits roll over for as long as your agreement runs. You'll buy through your Crexendo Marketplace account, and the charge will appear on your Crexendo invoice.</p>
+<p class="note">To make your credits go further, keep Actions and Complaints for the teams that follow up on calls, filter out very short calls, and use triggers so Notes are only written when they matter.</p>
+</div>
+<div class="m-foot">You're getting this email because you're a recipient of an AI Credits alert on {{account_name}}. You can manage alerts in the Dubber app. Support: <span class="tbd">[TBD: Crexendo support contact]</span>.</div>
+</div>
+<div class="mail" aria-label="Credits used up email mock">
+<div class="chrome"><div><b>From</b>Dubber Notification Centre</div><div><b>To</b>{{alert_recipients}}</div><div><b>Subject</b>Your Dubber AI Credits are used up: AI processing is paused</div></div>
+<div class="m-head"><img src="../dubber-ai-logo.png" alt="Dubber"><span>AI Credits used up</span></div>
+<div class="m-body">
+<h5>Add AI Credits to restart AI processing</h5>
+<p>Hi {{first_name}},</p>
+<p>Your account <b>{{account_name}}</b> has used all of its AI Credits for now. AI processing, including Notes and Moments, is paused until more credits are added.</p>
+<div class="meter" aria-hidden="true"><i style="width:0"></i></div>
+<p class="note" style="margin:0 0 6px">0 of {{period_total}} AI Credits left this billing period</p>
+<table class="kv"><tr><td>Plan allowance renews</td><td>{{renewal_date}}</td></tr><tr><td>Suggested pack</td><td>{{suggested_pack}}</td></tr></table>
+<a class="cta" href="#placeholders">Buy an AI Credit Pack on Crexendo</a>
+<p class="note">Credits from a pack are added within minutes of your Crexendo order being fulfilled, and AI processing resumes. You&rsquo;ll buy through your Crexendo Marketplace account, and the charge will appear on your Crexendo invoice.</p>
+</div>
+<div class="m-foot">You&rsquo;re getting this email because you&rsquo;re a recipient of an AI Credits alert on {{account_name}}. You can manage alerts in the Dubber app. Support: <span class="tbd">[TBD: Crexendo support contact]</span>.</div>
+</div>
+<div class="mail" aria-label="Credits added email mock">
+<div class="chrome"><div><b>From</b>Dubber Notification Centre</div><div><b>To</b>{{alert_recipients}}</div><div><b>Subject</b>{{pack_credits}} AI Credits added to {{account_name}}</div></div>
+<div class="m-head"><img src="../dubber-ai-logo.png" alt="Dubber"><span>Top-up confirmed</span></div>
+<div class="m-body">
+<h5>Your AI Credit Pack is ready to use</h5>
+<p>Hi {{first_name}},</p>
+<p>The <b>{{pack_name}}</b> pack (<code>{{pack_part_number}}</code>) you bought on Crexendo Marketplace has been added to <b>{{account_name}}</b>.</p>
+<table class="kv"><tr><td>Crexendo order</td><td>{{crexendo_order_id}}</td></tr><tr><td>AI Credits added</td><td>{{pack_credits}}</td></tr><tr><td>New balance</td><td>{{new_balance}}</td></tr><tr><td>Rollover</td><td>Unused credits roll over for as long as your agreement runs</td></tr></table>
+<p>The credits are pooled across everyone on your account and work with Notes, Moments, Insight Agent and any other Dubber AI feature you've switched on. Your alert has been reset, and we'll email you again if your balance runs low.</p>
+<a class="cta" href="#placeholders" style="background:var(--d-navy)">View my AI Credits balance</a>
+</div>
+<div class="m-foot">The top-up will appear on your next Dubber monthly statement, and the charge on your Crexendo invoice. Support: <span class="tbd">[TBD: Crexendo support contact]</span>.</div>
+</div>
+</div>
+<p class="note" style="margin-top:16px">In production, the "Buy an AI Credit Pack on Crexendo" button goes to the Dubber listing on Crexendo Marketplace (items C2 and C14 in section 8). In this mock, the buttons jump to that list.</p>
+</div></section>
+
+<section class="block" id="placeholders"><div class="wrap">
+<h2><span class="num">8</span>Items to confirm with Crexendo</h2>
+<p class="lede">These are the values marked <span class="tbd">[TBD]</span> in this document that we need from Crexendo to finalise the listing.</p>
+<div class="tscroll"><table class="ph-table"><thead><tr><th>#</th><th>Question for Crexendo</th><th>Where used</th></tr></thead><tbody>
+<tr><td>C1</td><td>What are the Crexendo catalog IDs for the seven Marketplace SKUs (two base plans, one add-on and four AI Credit Packs)?</td><td>Sections 4, 5</td></tr>
+<tr><td>C2</td><td>Which Marketplace URL slug (<code>seoUrlName</code>) should the listing use? We propose <code>dubber</code>.</td><td>Sections 3, 5, 6, 7</td></tr>
+<tr><td>C3</td><td>What commitment term and price plan display name should each plan use (for example, &ldquo;Monthly, No Commitment&rdquo;)?</td><td>Sections 3, 5</td></tr>
+<tr><td>C4</td><td>What minimum and maximum quantities should apply to each plan?</td><td>Sections 3, 5</td></tr>
+<tr><td>C5</td><td>Does Crexendo want to offer a trial on any plan?</td><td>Section 5</td></tr>
+<tr><td>C6</td><td>Will there be promo banner copy for the group or SKU tiles?</td><td>Sections 2, 5</td></tr>
+<tr><td>C7</td><td>Can Crexendo confirm the proposed Category and Solution type tags?</td><td>Section 5</td></tr>
+<tr><td>C8</td><td>What logo asset specification does Marketplace need, and will Crexendo host the image?</td><td>Section 5</td></tr>
+<tr><td>C9</td><td>What Crexendo-specific terms, cancellation and refund wording should appear on the listing?</td><td>Section 3</td></tr>
+<tr><td>C10</td><td>Which support phone number and email should Crexendo customers see, and how should support requests hand off to Dubber?</td><td>Sections 3, 7</td></tr>
+<tr><td>C11</td><td>Who can buy add-ons such as AI Credit Packs: the service provider, a channel partner or reseller, or an office manager on the customer's domain? Which Marketplace permissions does each need?</td><td>Section 6</td></tr>
+<tr><td>C12</td><td>How will Marketplace orders and access requests reach Dubber for provisioning through the NetSapiens platform integration (method, webhooks and account matching key)? Revenue is eligible only when the service is delivered through that integration.</td><td>Section 6</td></tr>
+<tr><td>C13</td><td>Can Crexendo share its standard order confirmation email template?</td><td>Section 6</td></tr>
+<tr><td>C14</td><td>Which deep link and tracking parameters should the email button use to land on the listing&rsquo;s AI Credit Packs?</td><td>Sections 6, 7</td></tr>
+<tr><td>C15</td><td>Who is billed for Marketplace purchases (the service provider, with the end customer billed downstream, or the end customer directly), and which invoice does the charge appear on? Marketplace sales are in US dollars; is the territory North America and Latin America only?</td><td>Sections 3, 6, 7</td></tr>
+<tr><td>C16</td><td>Should Dubber Recording (non-compliance, <code>DR_T_01</code>, listed in the price schedule but not yet in the product list) and WhatsApp / Teams Messaging Capture (<code>WA_T_01</code>) be listed now? This page covers two base plans, one add-on and four AI Credit Packs. Adding products needs a signed addendum.</td><td>Sections 2, 4</td></tr>
+<tr><td>C17</td><td>The Dubber and Crexendo agreement says the Dubber Recording service does not support video or message capture, while this copy says video is captured where enabled and SMS capture is a separate product. Which statement applies to each SKU?</td><td>Sections 3, 5</td></tr>
+<tr><td>C18</td><td>Do the AI Credit Pack terms say unused credits do not expire, or that they roll over for as long as the agreement runs? This page uses the second wording.</td><td>Sections 3, 4</td></tr>
+<tr><td>C19</td><td>Dubber Unified Capture includes the Dubber Premium API in the agreement&rsquo;s product list. Should the listing say so, and what API documentation link goes in Resources?</td><td>Sections 3, 5</td></tr>
+<tr><td>C20</td><td>What Crexendo brand and trademark rules apply to the listing and its logo? Use of Crexendo marks needs prior approval (marketing@crexendo.com), so this draft uses plain text and no Crexendo logo.</td><td>Sections 2, 5</td></tr>
+</tbody></table></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>Adrian D</strong> &middot; Dubber on Crexendo Marketplace: SKU Gridwall and Product Page Design</p>
+<p>All AI Credit (token) values are indicative and subject to change. Prices are list prices in US dollars.</p>
+</div></footer>
+</body>
+</html>
